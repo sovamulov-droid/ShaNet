@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ShaNet VPN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%234ef0c4%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238b7bff%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22r%22%3E%3Cstop%20stop-color%3D%22%234ef0c4%22%20stop-opacity%3D%22.35%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234ef0c4%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22%23070b18%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22310%22%20r%3D%22290%22%20fill%3D%22url%28%23r%29%22/%3E%3Cpath%20d%3D%22M320%2090%20L490%20155%20V290%20C490%20395%20420%20465%20320%20505%20C220%20465%20150%20395%20150%20290%20V155%20Z%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M270%20285%20V245%20a50%2050%200%200%201%20100%200%20V285%22%20fill%3D%22none%22%20stroke%3D%22%23070b18%22%20stroke-width%3D%2226%22/%3E%3Crect%20x%3D%22245%22%20y%3D%22275%22%20width%3D%22150%22%20height%3D%22120%22%20rx%3D%2224%22%20fill%3D%22%23070b18%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22325%22%20r%3D%2217%22%20fill%3D%22%234ef0c4%22/%3E%3Crect%20x%3D%22312%22%20y%3D%22330%22%20width%3D%2216%22%20height%3D%2234%22%20rx%3D%228%22%20fill%3D%22%234ef0c4%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22568%22%20text-anchor%3D%22middle%22%20font-family%3D%22DejaVu%20Sans%2Csans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2258%22%20fill%3D%22%23eef2ff%22%3EShaNet%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="Лендинг VPN-сервиса ShaNet с подключением через Telegram-бота. Есть шаги подключения, приложения, тарифы и ответы на вопросы.">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#0c1530;--mute:#556080;--acc:#0d8f78;--acc2:#4658d9;--on:#fff;--line:#dde3f1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b18;--card:#10172b;--ink:#eef2ff;--mute:#9aa6c8;--acc:#4ef0c4;--acc2:#8b7bff;--on:#04140f;--line:#222c4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070b18;--card:#10172b;--ink:#eef2ff;--mute:#9aa6c8;--acc:#4ef0c4;--acc2:#8b7bff;--on:#04140f;--line:#222c4a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;background:radial-gradient(700px 500px at 0 0,color-mix(in srgb,var(--acc2) 22%,transparent),transparent),radial-gradient(700px 600px at 100% 12%,color-mix(in srgb,var(--acc) 15%,transparent),transparent),var(--bg)}
+.w{max-width:960px;margin:auto;padding:0 18px}p{margin:0}a{color:var(--acc)}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,7.5vw,52px);margin:0 0 18px;letter-spacing:-.02em}
+h2{font-size:clamp(21px,5vw,28px);margin:72px 0 20px;text-align:center}h3{font-size:15px;margin:0 0 8px}
+[id]{scroll-margin-top:120px}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:10px;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 75%,transparent)}
+header b{font:600 17px Unbounded,sans-serif}nav{order:3;width:100%;display:flex;gap:6px;overflow-x:auto}nav a{white-space:nowrap;text-decoration:none;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:14px}
+button{font:inherit;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 16px}
+.b{display:inline-block;text-align:center;text-decoration:none;font-weight:800;color:var(--on);background:linear-gradient(100deg,var(--acc),color-mix(in srgb,var(--acc) 45%,var(--acc2)));padding:14px 28px;border-radius:14px;box-shadow:0 10px 28px color-mix(in srgb,var(--acc) 30%,transparent);transition:transform .2s}.b:hover{transform:translateY(-2px)}
+.hero{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center;padding-top:36px}.hero h1+p{color:var(--mute);font-size:18px;margin-bottom:26px}
+.tag{display:inline-block;margin-bottom:18px;padding:6px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font-weight:800;font-size:13px}
+.phone{width:100%;max-width:320px;margin:auto;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:18px;border-radius:40px;border:8px solid var(--line);background:linear-gradient(170deg,var(--card),var(--bg));box-shadow:0 30px 80px color-mix(in srgb,var(--acc2) 35%,transparent)}
+.m{max-width:85%;padding:10px 14px;border-radius:18px 18px 18px 5px;background:var(--line);animation:in .5s both}.me{align-self:flex-end;border-radius:18px 18px 5px 18px;background:var(--acc);color:var(--on);font-weight:600}@keyframes in{from{transform:translateY(12px);opacity:.01}}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.c{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:22px;padding:22px}.c p{color:var(--mute)}
+.g .c{transition:transform .2s,border-color .2s}.g .c:hover{transform:translateY(-4px);border-color:var(--acc)}
+#price+.g .c{display:flex;flex-direction:column;text-align:center}#price+.g .b{margin-top:auto}
+#price+.g .c:last-child{border:2px solid var(--acc);box-shadow:0 0 40px color-mix(in srgb,var(--acc) 22%,transparent)}
+.inc{list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.inc li::before{content:"✓ ";color:var(--acc);font-weight:800}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}.tabs button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:800}
+details{margin-bottom:10px}summary{cursor:pointer;font-weight:800}details p{margin-top:10px}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+footer{text-align:center}
+.bar{position:sticky;bottom:0;z-index:4;padding:10px 18px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 75%,transparent)}.bar a{display:block;max-width:420px;margin:auto}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600&display=swap">
+</head>
+<body>
+<div id="prog"></div>
+<header class="w"><b style="display:flex;align-items:center;gap:10px"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%234ef0c4%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238b7bff%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22r%22%3E%3Cstop%20stop-color%3D%22%234ef0c4%22%20stop-opacity%3D%22.35%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234ef0c4%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22%23070b18%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22310%22%20r%3D%22290%22%20fill%3D%22url%28%23r%29%22/%3E%3Cpath%20d%3D%22M320%2090%20L490%20155%20V290%20C490%20395%20420%20465%20320%20505%20C220%20465%20150%20395%20150%20290%20V155%20Z%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M270%20285%20V245%20a50%2050%200%200%201%20100%200%20V285%22%20fill%3D%22none%22%20stroke%3D%22%23070b18%22%20stroke-width%3D%2226%22/%3E%3Crect%20x%3D%22245%22%20y%3D%22275%22%20width%3D%22150%22%20height%3D%22120%22%20rx%3D%2224%22%20fill%3D%22%23070b18%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22325%22%20r%3D%2217%22%20fill%3D%22%234ef0c4%22/%3E%3Crect%20x%3D%22312%22%20y%3D%22330%22%20width%3D%2216%22%20height%3D%2234%22%20rx%3D%228%22%20fill%3D%22%234ef0c4%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22568%22%20text-anchor%3D%22middle%22%20font-family%3D%22DejaVu%20Sans%2Csans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2258%22%20fill%3D%22%23eef2ff%22%3EShaNet%3C/text%3E%3C/svg%3E" alt="" width="40" height="40" style="border-radius:50%">ShaNet VPN</b><nav><a href="#how">Подключение</a><a href="#price">Тарифы</a><a href="#calc">Бонусы</a><a href="#faq">Вопросы</a><a href="#help">Поддержка</a></nav><button id="theme" type="button">Тема</button></header>
+<main class="w">
+<section class="hero"><div><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%234ef0c4%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238b7bff%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22r%22%3E%3Cstop%20stop-color%3D%22%234ef0c4%22%20stop-opacity%3D%22.35%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234ef0c4%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22%23070b18%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22310%22%20r%3D%22290%22%20fill%3D%22url%28%23r%29%22/%3E%3Cpath%20d%3D%22M320%2090%20L490%20155%20V290%20C490%20395%20420%20465%20320%20505%20C220%20465%20150%20395%20150%20290%20V155%20Z%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M270%20285%20V245%20a50%2050%200%200%201%20100%200%20V285%22%20fill%3D%22none%22%20stroke%3D%22%23070b18%22%20stroke-width%3D%2226%22/%3E%3Crect%20x%3D%22245%22%20y%3D%22275%22%20width%3D%22150%22%20height%3D%22120%22%20rx%3D%2224%22%20fill%3D%22%23070b18%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22325%22%20r%3D%2217%22%20fill%3D%22%234ef0c4%22/%3E%3Crect%20x%3D%22312%22%20y%3D%22330%22%20width%3D%2216%22%20height%3D%2234%22%20rx%3D%228%22%20fill%3D%22%234ef0c4%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22568%22%20text-anchor%3D%22middle%22%20font-family%3D%22DejaVu%20Sans%2Csans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2258%22%20fill%3D%22%23eef2ff%22%3EShaNet%3C/text%3E%3C/svg%3E" alt="Логотип ShaNet" width="150" height="150" style="display:block;border-radius:36px;margin-bottom:20px;box-shadow:0 16px 50px color-mix(in srgb,var(--acc) 35%,transparent)"><span class="tag">1 день бесплатно</span><h1>Шифрованное соединение прямо из Telegram</h1><p>Откройте бота, получите ключ и добавьте его в приложение. Подходит для защиты трафика в общественном Wi-Fi.</p><a class="b" href="https://t.me/ShaNet_VPN_Bot" target="_blank" rel="noopener">Попробовать 1 день</a></div>
+<div class="phone" aria-label="Пример диалога с ботом"><small style="color:var(--mute);text-align:center">Пример диалога</small><div class="m me">/start</div><div class="m" style="animation-delay:.6s">Привет! Выберите тариф</div><div class="m me" style="animation-delay:1.2s">1 месяц, 200 ₽</div><div class="m" style="animation-delay:1.8s">После оплаты пришлю ключ 🔑</div></div></section>
+<h2>Что входит</h2>
+<div class="c" style="margin-bottom:12px"><ul class="inc"><li>Пробный период на 1 день</li><li>Зашифрованное соединение</li><li>Ключ прямо в Telegram</li><li>Тарифы на 1 и 3 месяца</li><li>100 ₽ за приглашённого друга</li><li>Поддержка через бота</li></ul></div>
+<div class="g"><div class="c"><h3>🔒 Шифрование</h3><p>Трафик между устройством и сервером зашифрован.</p></div><div class="c"><h3>🤖 Всё в боте</h3><p>Тариф и ключ в одном чате.</p></div><div class="c"><h3>📶 Публичный Wi-Fi</h3><p>Соседи по сети не видят содержимое трафика.</p></div></div>
+<h2 id="how">Как подключиться</h2>
+<div class="g"><div class="c"><h3>1. Запустите бота</h3><p>Нажмите «Старт» в Telegram.</p></div><div class="c"><h3>2. Выберите тариф</h3><p>Бот покажет доступные сроки.</p></div><div class="c"><h3>3. Скопируйте ключ</h3><p>Он придёт сообщением в чат.</p></div><div class="c"><h3>4. Подключитесь</h3><p>Вставьте ключ в приложение и включите соединение.</p></div></div>
+<h2>Настройка на вашем устройстве</h2>
+<div class="tabs"><button type="button" data-d="ios" aria-pressed="true">iPhone</button><button type="button" data-d="and" aria-pressed="false">Android</button><button type="button" data-d="pc" aria-pressed="false">Компьютер</button></div>
+<div class="c"><p id="dev" aria-live="polite">Установите из App Store приложение, которое посоветует бот, скопируйте ключ и добавьте его из буфера обмена.</p></div>
+<h2 id="price">Тарифы</h2>
+<div class="g"><div class="c"><h3>Пробный, 1 день</h3><p style="font-size:30px;color:var(--ink);margin-bottom:12px">0 ₽</p><a class="b" href="https://t.me/ShaNet_VPN_Bot?start=trial" target="_blank" rel="noopener">Попробовать</a></div><div class="c"><h3>1 месяц</h3><p style="font-size:30px;color:var(--ink);margin-bottom:12px">200 ₽</p><a class="b" href="https://t.me/ShaNet_VPN_Bot?start=m1" target="_blank" rel="noopener">Выбрать</a></div><div class="c"><h3>3 месяца</h3><p style="font-size:30px;color:var(--ink);margin-bottom:12px">500 ₽</p><a class="b" href="https://t.me/ShaNet_VPN_Bot?start=m3" target="_blank" rel="noopener">Выбрать</a><p style="color:var(--acc);font-weight:600">Выгода 100 ₽</p></div></div>
+<h2>Советы по безопасности</h2>
+<div class="g"><div class="c"><h3>Не делитесь ключом</h3><p>Храните его как пароль и не пересылайте в общие чаты.</p></div><div class="c"><h3>Проверяйте бота</h3><p>Настоящий юзернейм: @ShaNet_VPN_Bot.</p></div><div class="c"><h3>Включите 2FA в Telegram</h3><p>Настройки → Конфиденциальность → Облачный пароль.</p></div></div>
+<h2 id="faq">Вопросы</h2>
+<details class="c"><summary>Есть пробный период?</summary><p>Да, 1 день бесплатно. Получить его можно в боте.</p></details>
+<details class="c"><summary>Сколько стоит?</summary><p>1 месяц стоит 200 ₽, 3 месяца стоят 500 ₽.</p></details>
+<details class="c"><summary>Защищает ли VPN от вирусов и мошенников?</summary><p>Нет. Он шифрует трафик, но не проверяет ссылки и файлы.</p></details>
+<details class="c"><summary>Как оплатить тариф бонусами?</summary><p>За каждого приглашённого, который купил тариф, начисляется 100 ₽. 200 ₽ хватает на 1 месяц.</p></details>
+<details class="c"><summary>Как получить доступ?</summary><p>Через бота @ShaNet_VPN_Bot.</p></details>
+<details class="c"><summary>Что делать, если не подключается?</summary><p>Проверьте, что ключ скопирован целиком и срок доступа не закончился. Если не помогло, напишите в поддержку через бота.</p></details>
+<details class="c"><summary>На каких устройствах работает?</summary><p>Это зависит от выбранного приложения. Уточните в боте перед оплатой.</p></details>
+<h2>Приглашайте друзей</h2>
+<div class="c"><h3>100 ₽ за каждого друга, купившего тариф</h3><p style="margin-bottom:14px">Возьмите свою ссылку в боте и отправьте другу. Когда он купит любой тариф, вам начислят 100 ₽. Два таких друга дают 200 ₽, а это 1 месяц.</p><a class="b" href="https://t.me/ShaNet_VPN_Bot?start=ref" target="_blank" rel="noopener">Получить свою ссылку</a></div>
+<h2 id="calc">Калькулятор бонусов</h2>
+<div class="c"><label for="fr">Друзей купили тариф: <b id="fn">2</b></label><input id="fr" type="range" min="0" max="20" value="2" style="width:100%;margin:14px 0;accent-color:var(--acc)"><p id="res" aria-live="polite" style="font-size:19px;color:var(--ink)">Бонус 200 ₽. Хватит на 1 мес.</p></div>
+<h2>Если что-то не работает</h2>
+<details class="c"><summary>Ключ не добавляется</summary><p>Скопируйте его из бота заново, целиком и без пробелов. Обновите приложение.</p></details>
+<details class="c"><summary>Подключено, но сайты не открываются</summary><p>Выключите и включите соединение, затем смените Wi-Fi на мобильный интернет или наоборот.</p></details>
+<details class="c"><summary>Скорость стала ниже</summary><p>Перезапустите приложение и проверьте скорость обычного интернета без VPN.</p></details>
+<h2>Перед оплатой</h2>
+<div class="c"><p>☐ Приложение установлено<br>☐ Вы открыли именно @ShaNet_VPN_Bot<br>☐ Вы выбрали нужный срок: 1 или 3 месяца</p></div>
+<h2>Словарик</h2>
+<div class="g"><div class="c"><h3>VPN</h3><p>Зашифрованный канал между вашим устройством и сервером.</p></div><div class="c"><h3>Ключ</h3><p>Строка с настройками подключения, которую выдаёт бот.</p></div><div class="c"><h3>Клиент</h3><p>Приложение, в которое вставляют ключ.</p></div></div>
+<h2 id="help">Поддержка</h2>
+<div class="c"><p style="margin-bottom:14px">Напишите в боте и укажите устройство, приложение и что именно не работает. Ключ в общие чаты не отправляйте.</p><a class="b" href="https://t.me/ShaNet_VPN_Bot" target="_blank" rel="noopener">Написать через бота</a></div>
+<h2>Условия коротко</h2>
+<div class="c"><p>Пробный период: 1 день бесплатно.<br>Тарифы: 1 месяц за 200 ₽, 3 месяца за 500 ₽.<br>Бонус: 100 ₽ за приглашённого друга, купившего любой тариф.</p></div>
+<h2>Готовы начать?</h2>
+<div class="c" style="text-align:center"><p style="margin-bottom:14px">От 200 ₽ за месяц.</p><a class="b" href="https://t.me/ShaNet_VPN_Bot" target="_blank" rel="noopener">Открыть бота</a></div>
+</main>
+<footer class="w" style="padding-top:48px;padding-bottom:32px;color:var(--mute)">© ShaNet VPN</footer>
+<div class="bar"><a class="b" href="https://t.me/ShaNet_VPN_Bot" target="_blank" rel="noopener">Подключить в боте</a></div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand()}</script>
+<script>
+var T={ios:"Установите из App Store приложение, которое посоветует бот, скопируйте ключ и добавьте его из буфера обмена.",and:"Установите приложение, которое посоветует бот, скопируйте ключ и импортируйте его из буфера обмена.",pc:"Скачайте приложение для Windows или macOS по совету бота, вставьте ключ и нажмите «Подключить»."};
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-d]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('dev').textContent=T[b.dataset.d]}});
+var r=document.documentElement;document.getElementById('theme').onclick=function(){var d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+addEventListener('scroll',function(){document.getElementById('prog').style.width=100*scrollY/Math.max(1,r.scrollHeight-innerHeight)+'%'});
+var f=document.getElementById('fr');function calc(){var n=+f.value,b=n*100,m=Math.floor(b/200);document.getElementById('fn').textContent=n;document.getElementById('res').textContent='Бонус '+b+' ₽. '+(m?'Хватит на '+m+' мес.':'До 1 месяца не хватает '+(200-b)+' ₽.')}f.oninput=calc;calc();
+</script>
+</body>
+</html>
